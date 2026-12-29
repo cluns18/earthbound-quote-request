@@ -6,6 +6,7 @@ import SlideTransition from './components/SlideTransition';
 import { sendQuoteRequest } from './utils/emailService';
 import { uploadArtwork, validateArtwork } from './utils/artwork';
 import conversionValue from './utils/conversionValue';
+import useReportHeight from './utils/useReportHeight';
 
 /**
  * A rebuild of Typeform oDOWHJbD ("Earthbound Inc"), question for question.
@@ -59,6 +60,9 @@ function App() {
     const isLiveEvent = projectTypes.includes(EVENT_CHOICE);
     const path = isLiveEvent ? EVENT_PATH : STANDARD_PATH;
     const current = path[step];
+
+    // Phones: the page sizes the iframe to the step (house resize protocol).
+    useReportHeight(sendFailed ? 'failed' : done ? 'done' : current);
     // settings.progress_bar = "proportion"
     const progress = (step + 1) / path.length;
 
