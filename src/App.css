@@ -43,6 +43,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html, body { background-color: var(--eb-paper); }
+
+/* Framed, the page sizes the iframe (useReportHeight on phones, the page's own
+   frame height on desktop), so the document itself never scrolls inside the frame. */
+html.obg-framed, html.obg-framed body { overflow: hidden; }
+
 body {
   background: var(--eb-paper);
   color: var(--eb-ink);
@@ -197,7 +203,9 @@ body {
 /* The hover used to repaint this pill. A hover background swap is a locked no on
    this brand, so hover tightens the ring instead and the fill holds still. The
    SELECTED state below still changes, which is correct: that is state, not hover. */
-.choice:hover { box-shadow: rgba(35, 105, 91, 0.45) 0 0 0 2px; }
+@media (hover: hover) {
+  .choice:hover { box-shadow: rgba(35, 105, 91, 0.45) 0 0 0 2px; }
+}
 
 .choice.selected {
   background: rgba(35, 105, 91, 0.14);
@@ -231,9 +239,11 @@ body {
 
 /* Lifts, does not repaint. brightness() on hover was dimming the fill, which is a
    hover colour change by another name. White on pine holds at 6.48:1 in every state. */
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(36, 34, 26, 0.20);
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(36, 34, 26, 0.20);
+  }
 }
 
 .btn-primary:active:not(:disabled) { transform: translateY(0); }
@@ -263,7 +273,9 @@ body {
   padding: 8px 4px;
 }
 
-.btn-back:hover { color: var(--eb-ink); }
+@media (hover: hover) {
+  .btn-back:hover { color: var(--eb-ink); }
+}
 
 /* Quantities and any spec figure the form echoes back. Tabular so digits hold
    their column. */
@@ -316,7 +328,9 @@ body {
   width: 100%;
 }
 
-.upload-btn:hover { box-shadow: rgba(35, 105, 91, 0.45) 0 0 0 2px; }
+@media (hover: hover) {
+  .upload-btn:hover { box-shadow: rgba(35, 105, 91, 0.45) 0 0 0 2px; }
+}
 
 .upload-note {
   font-size: 14px;
@@ -372,6 +386,34 @@ body {
   .choice { width: 100%; max-width: 420px; }
 
   .field-grid.two-col { grid-template-columns: 1fr; }
+}
+
+/* Phones (the same 767px line useReportHeight uses): each question is as tall as its
+   content, the page sizes the frame to it, and nothing scrolls inside the frame. */
+@media (max-width: 767px) {
+  .slide-wrap { height: auto; }
+  .slide-content { overflow: visible; justify-content: flex-start; }
+  /* Inside the store page the header right above already carries the logo, so the
+     form drops its second one and the question starts near the top of the frame. */
+  html.obg-framed .slide-logo { display: none; }
+  html.obg-framed .slide-content { padding-top: 20px; padding-bottom: 20px; }
+  .slide-heading { margin-bottom: 10px; }
+  .slide-sub { margin-bottom: 14px; }
+  .field-hint { margin-bottom: 8px; }
+  /* Two to a row, so every question, Continue included, fits a 390x664 Safari screen
+     and a 320px Galaxy. Long labels wrap inside their cell instead of widening it. */
+  .choice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .choice { width: 100%; max-width: none; min-width: 0; overflow-wrap: anywhere; font-size: 16px; line-height: 20px; }
+  .field-grid,
+  .field-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-bottom: 16px; }
+  .field-label { font-size: 13px; line-height: 16px; }
+}
+
+/* The narrowest phones (Galaxy S9+, 320px): a slimmer gutter and a slightly smaller
+   question so the long opening question and Continue share one screen. */
+@media (max-width: 360px) {
+  :root { --tf-pad-x: 16px; }
+  .slide-heading { font-size: 19px; line-height: 25px; }
 }
 
 /* Slide entry. Replaces AnimatePresence, see components/SlideTransition.jsx for why.

@@ -22,7 +22,7 @@ const Slide = ({
     showBack = true,
     disabled = false,
 }) => (
-    <div className={`slide-wrap ${image ? '' : 'no-image'}`}>
+    <div className={`slide-wrap ${image ? '' : 'no-image'}`} data-slide>
         <div className='progress-track'>
             <div className='progress-fill' style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>
